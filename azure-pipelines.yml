@@ -1,9 +1,17 @@
 trigger: none
 pool: todoagentpool
 jobs:
-    - job: trraforminstall
-      displayName: Terraform Install
-      steps:
+   - job: scanjob
+     displayName: scanning tool
+     steps:
+     - task: PowerShell@2
+       inputs:
+         targetType: 'inline'
+         script: 'tflint --chdir=$(System.DefaultWorkingDirectory)/--recursive'
+     
+   - job: trraforminstall
+     displayName: Terraform Install
+     steps:
       - task: TerraformInstaller@1
         inputs:
           terraformVersion: 'latest'
