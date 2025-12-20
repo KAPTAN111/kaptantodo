@@ -1,2 +1,30 @@
 trigger: none
-pool: todopool
+pool: todoagentpool
+jobs:
+    - job: trraforminstall
+      displayName: Terraform Install
+      steps:
+      - task: TerraformInstaller@1
+        inputs:
+          terraformVersion: 'latest'
+      
+      - task: TerraformTask@5
+        displayName: Terraform init
+        inputs:
+          provider: 'azurerm'
+          command: 'init'
+          workingDirectory: '$(System.DefaultWorkingDirectory)/enviroment/dev'
+          backendServiceArm: 'todo connection'
+          backendAzureRmOverrideSubscriptionID: 'da14f257-30b3-482a-b2b2-16cc8c996b0a'
+          backendAzureRmStorageAccountName: 'infrastoragekaptan1'
+          backendAzureRmContainerName: 'todocontainer'
+          backendAzureRmKey: 'terrafor.tfstate'
+      - task: TerraformTask@5
+        displayName: Terraform plan
+        inputs:
+          provider: 'azurerm'
+          command: 'plan'
+          workingDirectory: '$(System.DefaultWorkingDirectory)/enviroment/dev'
+          environmentServiceNameAzureRM: 'todo connection'
+          environmentAzureRmOverrideSubscriptionID: 'da14f257-30b3-482a-b2b2-16cc8c996b0a'
+        
