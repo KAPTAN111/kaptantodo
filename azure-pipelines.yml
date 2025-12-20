@@ -9,6 +9,10 @@ jobs:
        inputs:
          targetType: 'inline'
          script: 'tflint --chdir=$(System.DefaultWorkingDirectory)/--recursive'
+     - task: PowerShell@2
+       inputs:
+         targetType: 'inline'
+         script: 'checkov -d $(System.DefaultWorkingDirectory)'
      
    - job: trraforminstall
      displayName: Terraform Install
