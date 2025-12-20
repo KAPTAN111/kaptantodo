@@ -2,7 +2,7 @@ trigger: none
 pool: todoagentpool
 jobs:
    - job: scanjob
-     continueOnError: true
+    #  continueOnError: true
      displayName: scanning tool
      steps:
      - task: PowerShell@2
